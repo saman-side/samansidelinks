@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamanSide | links</title>
+<meta name="theme-color" content="#020204">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.25,.8,.25,1);--t:1.1s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#020204;color:#f4f5fb;font-family:Fredoka,system-ui,sans-serif}
+body{overflow-x:hidden}
+main{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:600px;overflow:hidden}
+.layer{position:relative;flex:1 1 0;min-height:0;z-index:var(--z);box-shadow:0 -12px 26px #000d;
+  transition:flex-grow var(--t) var(--ease)}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(42% 75% at 50% 45%,color-mix(in srgb,var(--c) 13%,transparent),transparent 100%),
+  linear-gradient(#ffffff08,transparent 30%,#0006),var(--bg)}
+.bg::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);
+  background:radial-gradient(55% 90% at 50% 40%,color-mix(in srgb,var(--c) 22%,transparent),transparent),radial-gradient(60% 45% at 50% 0,color-mix(in srgb,var(--c) 20%,transparent),transparent)}
+.bg::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .8s var(--ease)}
+.edge{position:absolute;inset:0 0 auto;height:1px;z-index:2;pointer-events:none;opacity:.55;transition:opacity .8s var(--ease);
+  background:linear-gradient(90deg,transparent,var(--c) 30%,color-mix(in srgb,var(--c) 40%,#fff) 50%,var(--c) 70%,transparent);
+  box-shadow:0 0 8px var(--c),0 2px 18px color-mix(in srgb,var(--c) 60%,transparent)}
+.inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:8px 20px;cursor:pointer;
+  transition:filter .8s var(--ease),opacity .8s var(--ease)}
+.head{display:flex;align-items:center;gap:18px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 14px;border-radius:14px;
+  transition:transform var(--t) var(--ease)}
+.glow{display:block;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 12px color-mix(in srgb,var(--c) 55%,transparent));transition:filter .9s var(--ease)}
+.icon{display:block;width:clamp(34px,5.5vh,54px);aspect-ratio:1;background:linear-gradient(#fff,var(--c) 75%);
+  -webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.name{font-size:clamp(26px,4.6vh,44px);font-weight:600;letter-spacing:.02em;
+  text-shadow:0 1px 0 #c9cbd8,0 2px 0 #9a9cac,0 3px 0 #6c6e7e,0 4px 0 #454652,0 8px 12px #000b}
+.panel{display:grid;grid-template-rows:0fr;width:100%;opacity:0;visibility:hidden;
+  transition:grid-template-rows var(--t) var(--ease),opacity .7s var(--ease),visibility var(--t)}
+.links{min-height:0;overflow:hidden;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.links a{margin:14px 0 8px;padding:11px 24px;border-radius:99px;color:#fff;text-decoration:none;font-size:17px;font-weight:500;
+  background:#0006;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+  box-shadow:0 5px 0 #0007,0 8px 18px #0007,inset 0 1px 0 #fff2;text-shadow:0 2px 3px #000;
+  transform:translateY(12px);transition:transform .8s var(--ease),background .4s,box-shadow .4s}
+.open{flex-grow:3}
+.open .panel{grid-template-rows:1fr;opacity:1;visibility:visible}
+.open .links a{transform:none}
+.open .links a:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 24%,#000);box-shadow:0 8px 0 #0007,0 0 20px color-mix(in srgb,var(--c) 45%,transparent)}
+.open .head{transform:scale(1.08)}
+.open .edge{opacity:1}
+.open .glow{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 20px color-mix(in srgb,var(--c) 70%,transparent))}
+.open .bg::before{opacity:1}
+.has-open .layer:not(.open) .inner{filter:blur(3px);opacity:.5}
+.has-open .layer:not(.open) .bg::after{opacity:.45}
+.has-open .layer:not(.open) .edge{opacity:.2}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:700px){
+  .links{flex-direction:column;align-items:center;gap:10px}
+  .links a{margin:0;width:min(280px,100%);text-align:center;padding:9px 16px;font-size:16px}
+  .links a:first-child{margin-top:8px}
+  .links a:last-child{margin-bottom:8px}
+  .open{flex-grow:3.4}
+  .has-open .layer:not(.open) .inner{filter:blur(2px)}
+}
+@media (hover:hover) and (pointer:fine){
+  :root{--ease:cubic-bezier(.4,0,.2,1);--t:1s}
+  .layer{transition:none}
+  .head{transition:transform var(--t) var(--ease),filter .9s var(--ease),opacity .9s var(--ease)}
+  .has-open .layer:not(.open) .inner{filter:none;opacity:1}
+  .has-open .layer:not(.open) .head{filter:blur(3px);opacity:.45}
+  .open .links a:nth-child(1){transition-delay:.08s,0s,0s}
+  .open .links a:nth-child(2){transition-delay:.16s,0s,0s}
+  .open .links a:nth-child(3){transition-delay:.24s,0s,0s}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stack"></main>
+<noscript><p>Please enable JavaScript.</p></noscript>
+<script>
+// لینک‌ها و رنگ‌ها را از همین‌جا ویرایش کن
+const data = [
+ {id:'youtube', c:'#ff3d4a', bg:'linear-gradient(120deg,#0c0204,#1e050a,#0c0204)', links:[
+   ['@SamanSide','https://www.youtube.com/@SamanSide'],
+   ['@Saman3DPRINT','https://www.youtube.com/@Saman3DPRINT']]},
+ {id:'instagram', c:'#ff5ca8', bg:'linear-gradient(110deg,#0c0517,#1e0719 55%,#1a0b05)', links:[
+   ['@saman.side','https://www.instagram.com/saman.side'],
+   ['@sido_original','https://www.instagram.com/sido_original'],
+   ['@sido_3d','https://www.instagram.com/sido_3d']]},
+ {id:'kick', c:'#53fc18', bg:'linear-gradient(120deg,#020702,#081505,#020702)', links:[
+   ['samanside','https://kick.com/samanside']]},
+ {id:'telegram', c:'#35b7f5', bg:'linear-gradient(120deg,#02080e,#051725,#02080e)', links:[
+   ['samansidegame','https://t.me/samansidegame'],
+   ['Sido_org','https://t.me/Sido_org']]},
+ {id:'discord', c:'#8f9bff', bg:'linear-gradient(120deg,#050613,#0d0f2b,#050613)', links:[
+   ['Join the server','https://discord.gg/4Jmxrvn29y']]}
+];
+const ICONS = {"youtube": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>YouTube</title><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>", "instagram": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Instagram</title><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>", "kick": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Kick</title><path d=\"M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z\"/></svg>", "telegram": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Telegram</title><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>", "discord": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Discord</title><path d=\"M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>"};
+const stack = document.getElementById('stack');
+
+let timer, pending = null;
+data.forEach((p,i) => {
+  const el = document.createElement('section');
+  el.className = 'layer';
+  el.style.cssText = `--z:${i+1};--c:${p.c};--bg:${p.bg}`;
+  el.style.setProperty('--icon', `url("data:image/svg+xml,${encodeURIComponent(ICONS[p.id])}")`);
+  el.innerHTML = `<div class="bg"></div><div class="edge"></div>
+    <div class="inner">
+      <button class="head" type="button" aria-expanded="false"><span class="glow"><span class="icon"></span></span><span class="name">${p.id}</span></button>
+      <div class="panel"><div class="links">${p.links.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+    </div>`;
+  stack.append(el);
+
+  let lastPointer = '';
+  el.addEventListener('pointerdown', e => lastPointer = e.pointerType);
+  el.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || el.classList.contains('open') || pending === el) return;
+    clearTimeout(timer); pending = el;
+    timer = setTimeout(() => open(el), 70);
+  });
+  el.addEventListener('pointerleave', () => { if (pending === el) { clearTimeout(timer); pending = null; } });
+  el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(el); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    // دسکتاپ: پلتفرم تک‌لینک با یک کلیک باز می‌شود
+    if (lastPointer === 'mouse' && p.links.length === 1) window.open(p.links[0][1], '_blank', 'noopener');
+    else if (lastPointer === 'mouse') open(el);
+    else open(el.classList.contains('open') ? null : el);
+    lastPointer = '';
+  });
+});
+
+// دسکتاپ: حرکت فنری؛ وسط حرکت هم مسیر را بدون پرش عوض می‌کند
+const desktop = matchMedia('(hover:hover) and (pointer:fine)');
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const springs = new Map();
+let frame = 0, last = 0;
+function tick(now){
+  const dt = Math.min((now - last) / 1000, .032); last = now;
+  let moving = false;
+  for (const el of stack.children){
+    const s = springs.get(el) || {g:1, v:0};
+    springs.set(el, s);
+    const to = el.classList.contains('open') ? 3 : 1;
+    s.v += (42 * (to - s.g) - 13 * s.v) * dt;
+    s.g += s.v * dt;
+    if (calm.matches || (Math.abs(to - s.g) < .001 && Math.abs(s.v) < .005)) { s.g = to; s.v = 0; }
+    else moving = true;
+    el.style.flexGrow = s.g;
+  }
+  frame = moving ? requestAnimationFrame(tick) : 0;
+}
+
+function open(target){
+  clearTimeout(timer); pending = null;
+  for (const el of stack.children){
+    const on = el === target;
+    el.classList.toggle('open', on);
+    el.querySelector('.head').setAttribute('aria-expanded', on);
+  }
+  stack.classList.toggle('has-open', !!target);
+  if (desktop.matches && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+}
+stack.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') open(null); });
+addEventListener('keydown', e => { if (e.key === 'Escape') open(null); });
+</script>
+</body>
+</html>
